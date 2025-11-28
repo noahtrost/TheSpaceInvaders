@@ -20,6 +20,7 @@ public class SoundManager {
 		soundURL[5] = getClass().getResource("/sounds/playerhit.wav");
 		soundURL[6] = getClass().getResource("/sounds/gameover.wav");
 		soundURL[7] = getClass().getResource("/sounds/gamewin.wav");
+		soundURL[8] = getClass().getResource("/sounds/BlueBoyAdventure.wav");
 	}
 	
 	public void setSound(int index) {

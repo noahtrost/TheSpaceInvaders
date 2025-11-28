@@ -39,7 +39,7 @@ public class Player extends Entity {
 	
 	private void shoot() {
 		playerBullets.add(new Bullet(soundEffectManager,x, y-height/2));
-		if(Game.playerScore > 0) Game.playerScore -= 2d;		
+		if(Game.playerScore > 0) Game.playerScore -= 2;		
 		playSoundEffect(1);
 	}	
 

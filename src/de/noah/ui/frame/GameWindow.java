@@ -1,4 +1,4 @@
-package de.noah.ui;
+package de.noah.ui.frame;
 
 import javax.swing.JFrame;
 

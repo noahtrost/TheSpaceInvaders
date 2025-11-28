@@ -1,8 +1,8 @@
 package de.noah.application;
 
 import de.noah.core.Game;
-import de.noah.ui.GamePanel;
-import de.noah.ui.GameWindow;
+import de.noah.ui.frame.GamePanel;
+import de.noah.ui.frame.GameWindow;
 import de.noah.util.SpriteManager;
 
 public class Main {
@@ -20,7 +20,7 @@ public class Main {
 		SpriteManager spriteManager = new SpriteManager();
 		
 		//GAME CREATION
-		Game spaceInvaders = new Game(gamePanel, gameWindow, spriteManager);
+		Game spaceInvaders = new Game(gamePanel, gameWindow);
 		spaceInvaders.setupGame();
 		spaceInvaders.startGame();
 		

@@ -8,8 +8,9 @@ import de.noah.Entity.Bullet;
 import de.noah.Entity.Player;
 import de.noah.gamelogic.CollisionDetection;
 import de.noah.gamelogic.WaveManager;
-import de.noah.ui.GamePanel;
-import de.noah.ui.GameWindow;
+import de.noah.ui.frame.GamePanel;
+import de.noah.ui.frame.GameWindow;
+import de.noah.ui.userinterface.UI;
 import de.noah.util.Config;
 import de.noah.util.InputHandler;
 import de.noah.util.SoundManager;
@@ -17,11 +18,25 @@ import de.noah.util.SpriteManager;
 
 public class Game implements Runnable {
 
+	// GAME-LOOP SETTIING
+	private final int FPS = 60;
+	private final double NS_PER_FRAME = 1_000_000_000.0 / FPS;
+	private boolean running = false;
+
+	// PLAYERSCORE
+	public static int playerScore = 0;
+
+	// PLAYERLIVES
+	public static int playerLive = 3;
+
 	// GAMEWINDOW
 	private GameWindow gameWindow;
 
 	// GAMEPANEL
 	private GamePanel gamePanel;
+
+	// THREAD for GAME-LOGIC
+	private Thread game;
 
 	// PLAYER
 	private Player player;
@@ -51,22 +66,11 @@ public class Game implements Runnable {
 	// WAVEMANAGER
 	private WaveManager waveManager = new WaveManager(soundEffectManager, aliens, alienBullets);
 
-	// GAME-LOOP
-	private final int FPS = 60;
-	private final double NS_PER_FRAME = 1_000_000_000.0 / FPS;
-	private boolean running = false;
-
-	// THREAD for GAME-LOGIC
-	private Thread game;
-
-	// PLAYERSCORE
-	public static int playerScore = 0;
-
-	// PLAYERLIVES
-	public static int playerLive = 3;
+	// UI
+	private UI ui = new UI();
 
 	// CONSTRUCTOR
-	public Game(GamePanel gamePanel, GameWindow gameWindow, SpriteManager spriteManager) {
+	public Game(GamePanel gamePanel, GameWindow gameWindow) {
 		this.gamePanel = gamePanel;
 		this.gameWindow = gameWindow;
 	}
@@ -76,7 +80,7 @@ public class Game implements Runnable {
 
 		// CREATING THE THREAD THE GAME RUNS IN
 		game = new Thread(this);
-		playMusic();
+		
 		// SETTING SPRITES
 		spriteManager.setSprites();
 
@@ -86,64 +90,70 @@ public class Game implements Runnable {
 		// CREATING WAVES
 		waveManager.setWave(1);
 
-		// GIVING GAMEPANAL ENTITYS
+		// GIVING GAMEPANAL ENTITYS AND UI
 		gamePanel.addPlayer(player);
 		gamePanel.addPlayerBullets(playerBullets);
 		gamePanel.addAliens(aliens);
 		gamePanel.addAlienBullets(alienBullets);
-
-		// MAKE WINDOW AFTER EVERTHING IS SETUP - PANEL DRAWS NOW
-		gameWindow.setVisible(true);
+		gamePanel.addUI(ui);
+		
+		//GIVING GAMEPANEL KEYLISTENER AND MAKE IT FOCUSABLE TO HANDLE INPUTS
 		gamePanel.addKeyListener(inputHandler);
 		gamePanel.setFocusable(true);
-	}
 
-	private void playMusic() {
-		soundManager.setSound(0);
-		soundManager.play();
-		soundManager.loop();
+		// MAKE WINDOW VISIBLE AFTER EVERTHING IS SETUP - PANEL DRAWS NOW
+		gameWindow.setVisible(true);
+		
+		//PLAY MUSIC
+		playMainMusic();
 	}
-
-	// START GAME
+	
+	// START GAME AFTER SETUP IS COMPLETE - FROM MAIN METHODE
 	public void startGame() {
-		running = true;
-		game.start();
-	}
-
+			running = true;
+			game.start();
+		}
+	
 	// GAME LOOP - CALL UPDATE/DRAW 60 times per Second
-	@Override
-	public void run() {
+		@Override
+		public void run() {
 
-		// TIMER FOR FPS
-		long timer = 0;
-		int counter = 0;
+			// TIMER FOR FPS
+			long timer = 0;
+			int counter = 0;
 
-		// LOOP
-		long currentTime;
-		long lastTime = System.nanoTime();
-		double acc = 0.0;
+			// LOOP
+			long currentTime;
+			long lastTime = System.nanoTime();
+			double acc = 0.0;
 
-		while (running) {
-			currentTime = System.nanoTime();
-			timer += (currentTime - lastTime);
-			acc += (currentTime - lastTime) / NS_PER_FRAME;
-			if (acc > 1.0) {
-				update();
-				draw();
-				acc = 0.0;
-				counter++;
-				Config.FRAMECOUNT++;
-			}
-			lastTime = currentTime;
+			while (running) {
+				currentTime = System.nanoTime();
+				timer += (currentTime - lastTime);
+				acc += (currentTime - lastTime) / NS_PER_FRAME;
+				if (acc > 1.0) {
+					update();
+					draw();
+					acc = 0.0;
+					counter++;
+					Config.FRAMECOUNT++;
+				}
+				lastTime = currentTime;
 
-			if (timer > 1_000_000_000) {
-				System.out.println(counter);
-				counter = 0;
-				timer = 0;
+				if (timer > 1_000_000_000) {
+					System.out.println(counter);
+					counter = 0;
+					timer = 0;
+				}
+
 			}
 
 		}
 
+	private void playMainMusic() {
+		soundManager.setSound(8);
+		soundManager.play();
+		soundManager.loop();
 	}
 
 	private boolean gameStop() {
@@ -168,7 +178,7 @@ public class Game implements Runnable {
 		}
 		return false;
 	}
-	
+
 	private boolean winCondition() {
 		return (aliens.isEmpty());
 	}
@@ -182,14 +192,14 @@ public class Game implements Runnable {
 					break;
 				}
 			}
-			if(b.getY() < Config.TILE_SIZE) {
+			if (b.getY() < Config.TILE_SIZE) {
 				removePlayerBullets.add(b);
 			}
 		}
 
 		for (AlienBullet b : alienBullets) {
 			if (CollisionDetection.collision(player, b)) {
-					removeAlienBullets.add(b);
+				removeAlienBullets.add(b);
 			}
 		}
 	}
@@ -208,7 +218,7 @@ public class Game implements Runnable {
 			soundEffectManager.play();
 			playerLive--;
 		}
-		
+
 		playerBullets.removeAll(removePlayerBullets);
 
 		removeAliens.clear();
@@ -238,20 +248,20 @@ public class Game implements Runnable {
 		mark();
 		sweep();
 
-		if(gameStop() || winCondition()) {
-			if(winCondition()) {
+		if (gameStop() || winCondition()) {
+			if (winCondition()) {
 				System.out.println("You Won!");
 				soundEffectManager.setSound(7);
 				soundEffectManager.play();
 				soundManager.stop();
+				running = false;
 			} else {
 				System.out.println("You Lost!");
 				soundEffectManager.setSound(6);
 				soundEffectManager.play();
 				soundManager.stop();
+				running = false;
 			}
-			
-			running = false;
 		}
 	}
 
