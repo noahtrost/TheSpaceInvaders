@@ -9,10 +9,10 @@ import java.util.LinkedList;
 
 import javax.swing.JPanel;
 
-import de.noah.Entity.Alien;
-import de.noah.Entity.AlienBullet;
-import de.noah.Entity.Bullet;
-import de.noah.Entity.Player;
+import de.noah.entity.Alien;
+import de.noah.entity.AlienBullet;
+import de.noah.entity.Bullet;
+import de.noah.entity.Player;
 import de.noah.ui.userinterface.UI;
 import de.noah.util.Config;
 
@@ -62,7 +62,7 @@ public class GamePanel extends JPanel {
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2 = (Graphics2D) g;
-
+		
 		// DRAW PLAYER BULLETS
 		for (int i = 0; i < playerBullets.size(); i++) {
 			playerBullets.get(i).draw(g2);

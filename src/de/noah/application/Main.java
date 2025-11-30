@@ -3,7 +3,6 @@ package de.noah.application;
 import de.noah.core.Game;
 import de.noah.ui.frame.GamePanel;
 import de.noah.ui.frame.GameWindow;
-import de.noah.util.SpriteManager;
 
 public class Main {
 
@@ -15,9 +14,6 @@ public class Main {
 		//WINDOW CREATION
 		@SuppressWarnings("unused")
 		GameWindow gameWindow = new GameWindow(gamePanel);
-		
-		//SPRITE MANAGER CREATION
-		SpriteManager spriteManager = new SpriteManager();
 		
 		//GAME CREATION
 		Game spaceInvaders = new Game(gamePanel, gameWindow);

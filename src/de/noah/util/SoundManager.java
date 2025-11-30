@@ -45,4 +45,9 @@ public class SoundManager {
 	public void stop() {
 		clip.stop();
 	}
+	
+	public void playSoundEffect(int index) {
+		setSound(index);
+		play();
+	}
 }
