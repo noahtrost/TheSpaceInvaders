@@ -18,7 +18,7 @@ public class WaveManager {
 	private final LinkedList<AlienBullet> alienBullets;
 	private final LinkedList<Alien> addCopysForSwarms = new LinkedList<>();
 	private final LinkedList<Alien> uselessCopys = new LinkedList<>();
-
+	
 	private BufferedImage[] sprites;
 	private static Random rand = new Random();;
 
@@ -79,14 +79,13 @@ public class WaveManager {
 			}
 			
 			
-			if (randInt < 30) {
+			if (randInt < 2) {
 				if (a.getAlienCopy() == null && !a.isCopy()) {
 					Alien copy = new Alien(a);
 					addCopysForSwarms.add(copy);
 					a.setSwarmStart(true);
 				}
 			}
-
 			a.update(shouldMoveDown, direction, canShot, playerX);
 		}
 		
@@ -95,7 +94,6 @@ public class WaveManager {
 		}
 		addCopysForSwarms.clear();
 		if(aliens.removeAll(uselessCopys)) {
-			System.out.println("USELESS");
 		}
 	}
 

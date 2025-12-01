@@ -26,7 +26,7 @@ public class Alien extends Entity {
 		this.alienBullets = alienBullets;
 		this.sprites = sprites;
 		setRandomSprite();
-		setHitBox(new Rectangle(8, 4, 0, 0));
+		setHitBox(new Rectangle(8, 4, 32,40));
 	}
 
 	public Alien(Alien a) {
@@ -36,7 +36,7 @@ public class Alien extends Entity {
 		this.alienBullets = null;
 		this.isCopy = true;
 		this.realAlien = a;
-		setHitBox(new Rectangle(0, 0, 0, 0));
+		setHitBox(null);
 		a.setAlienCopy(this);
 		this.sprites = null;
 	}
@@ -92,7 +92,7 @@ public class Alien extends Entity {
 			}
 			moveSideWays(direction);
 			if (canShot) {
-				//shoot();
+				shoot();
 			}
 
 		}
@@ -204,6 +204,10 @@ public class Alien extends Entity {
 
 	public Alien getRealAlien() {
 		return realAlien;
+	}
+
+	public void setRealAlien(Alien a) {
+		this.realAlien = a;
 	}
 
 }

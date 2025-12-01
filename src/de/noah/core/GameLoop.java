@@ -202,6 +202,9 @@ public class GameLoop implements Runnable {
 		for (Bullet b : playerBullets) {
 			for (Alien a : aliens) {
 				if (CollisionDetection.collision(a, b)) {
+					if(a.getAlienCopy() != null) {
+						a.getAlienCopy().setRealAlien(null);
+					}
 					removeAliens.add(a);
 					removePlayerBullets.add(b);
 					break;

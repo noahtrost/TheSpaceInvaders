@@ -8,6 +8,9 @@ public class CollisionDetection {
 	
 	public static boolean collision(Entity a, Entity b) {
 		
+		if(a.getHitBox() == null || b.getHitBox() == null) {
+			return false;		
+		}
 		//GET A HITBOX POS
 		Rectangle aHitBox = a.getHitBox();
 		
